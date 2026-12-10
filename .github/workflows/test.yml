@@ -1,4 +1,4 @@
-name: testes
+name: tests
 
 # Runs the test suite on every pull request (including Dependabot's) and on pushes to main.
 on:
