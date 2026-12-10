@@ -108,10 +108,14 @@ Na Vercel: Settings → Environment Variables → `NEW_CHECKOUT=true` e fazer re
 
 ## Versões
 
-O projeto segue Semantic Versioning. A versão está no `package.json` e as alterações no `CHANGELOG.md`.
+O projeto segue Semantic Versioning e as versões são geridas pelo [release-please](https://github.com/googleapis/release-please) (`.github/workflows/release-please.yml`).
 
-- Correção: `npm version patch` (1.3.0 → 1.3.1)
-- Funcionalidade nova: `npm version minor` (1.3.0 → 1.4.0)
-- Mudança incompatível: `npm version major` (1.3.0 → 2.0.0)
+1. Escrever os commits com prefixos convencionais:
+   - `fix: ...` → versão PATCH (1.3.0 → 1.3.1), secção "Corrigido"
+   - `feat: ...` → versão MINOR (1.3.0 → 1.4.0), secção "Adicionado"
+   - `feat!: ...` ou `BREAKING CHANGE:` no corpo → versão MAJOR (1.3.0 → 2.0.0)
+   - `chore:`, `docs:`, `style:`, `test:`, `ci:` → não geram versão nem aparecem no changelog
+2. A cada push para o `main`, o release-please abre (ou atualiza) um Pull Request "chore(main): release X.Y.Z" com a nova versão e o `CHANGELOG.md` já escrito.
+3. Ao fazer merge desse PR, é criada a tag `vX.Y.Z` e a release no GitHub, e o `package.json` sobe de versão.
 
-Para ver a versão publicada, abrir `/api/version`, que devolve a versão e o commit do deploy (`VERCEL_GIT_COMMIT_SHA`).
+A versão atual está no `.release-please-manifest.json` e no `package.json`. Para ver a versão publicada, abrir `/api/version`, que devolve a versão e o commit do deploy (`VERCEL_GIT_COMMIT_SHA`).
