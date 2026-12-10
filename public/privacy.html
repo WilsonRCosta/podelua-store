@@ -7,6 +7,7 @@
     <meta name="description" content="Política de privacidade e cookies da Pó de Lua." />
     <link rel="icon" href="/images/mark.png" />
     <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
     <!-- Vercel Web Analytics -->
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -25,7 +26,7 @@
 
 <main class="container policy-wrap">
     <h1 class="policy-title">Privacidade e Cookies</h1>
-    <p class="policy-updated">Última atualização: <span id="policyDate"></span></p>
+    <p class="policy-updated">Última atualização: 10 de dezembro de 2026</p>
 
     <section class="policy-section">
         <h2>1. Quem somos</h2>
@@ -82,9 +83,10 @@
 
     <section class="policy-section">
         <h2>6. Cookies e armazenamento local</h2>
-        <p>Este site não usa cookies de rastreamento, publicidade ou análise de terceiros.</p>
+        <p>Este site não usa cookies de rastreamento nem de publicidade.</p>
+        <p>Para perceber quantas pessoas visitam o site e se as páginas carregam depressa, usamos o <strong>Vercel Web Analytics</strong> e o <strong>Vercel Speed Insights</strong>, do nosso fornecedor de alojamento. Estas ferramentas não usam cookies, não te identificam pessoalmente e só nos mostram dados agregados (por exemplo, número de visitas, páginas vistas, país e tipo de dispositivo).</p>
         <p>Usamos apenas <strong>armazenamento local do teu navegador</strong> (localStorage) para guardar o conteúdo do teu carrinho de compras entre visitas. Esta informação fica apenas no teu dispositivo, não é enviada para os nossos servidores, e podes apagá-la a qualquer momento limpando os dados de navegação do teu browser.</p>
-        <p>Se no futuro passarmos a usar ferramentas de análise ou publicidade que exijam cookies, iremos atualizar esta página e apresentar um aviso de consentimento adequado antes de os ativar.</p>
+        <p>Se no futuro passarmos a usar ferramentas que exijam cookies, iremos atualizar esta página e apresentar um aviso de consentimento adequado antes de as ativar.</p>
     </section>
 
     <section class="policy-section">
@@ -104,11 +106,8 @@
 <script>
     document.addEventListener('DOMContentLoaded', () => loadSiteChrome());
     document.addEventListener('chrome:ready', async () => {
-        const products = await fetchProducts().catch(() => []);
+        const products = await getProducts().catch(() => []);
         initCartDrawer(products);
-    });
-    document.getElementById('policyDate').textContent = new Date().toLocaleDateString('pt-PT', {
-        year: 'numeric', month: 'long', day: 'numeric',
     });
 </script>
 </body>

@@ -482,3 +482,47 @@
         transition: none;
     }
 }
+/* New checkout: payment details on the confirmation screen */
+.payment-details {
+    max-width: 460px;
+    margin: 22px auto;
+    padding: 6px 20px;
+    text-align: left;
+    border-radius: 18px;
+    border: 1px solid rgba(216, 187, 124, .22);
+    background: rgba(255, 255, 255, .03);
+}
+
+.payment-details .summary-line span:last-child {
+    text-align: right;
+    word-break: break-word;
+}
+
+.checkout-confirmation .payment-help {
+    margin: 14px auto 26px;
+    font-size: .82rem;
+}
+
+.copy-btn {
+    margin-left: 8px;
+    padding: 2px 10px;
+    font: inherit;
+    font-size: 0.8rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.hp-field {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+#addressFields {
+    display: contents;
+}

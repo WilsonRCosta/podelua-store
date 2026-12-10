@@ -385,3 +385,51 @@
         transition: none;
     }
 }
+
+/* ---------- Privacy policy ---------- */
+.policy-wrap {
+    max-width: 760px;
+    padding-top: 48px;
+    padding-bottom: 72px;
+}
+
+.policy-title {
+    margin: 0 0 6px;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.policy-updated {
+    margin: 0 0 36px;
+    font-size: .8rem;
+    letter-spacing: .08em;
+    color: var(--muted, #756a5f);
+}
+
+.policy-section + .policy-section {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line, rgba(0, 0, 0, .08));
+}
+
+.policy-section h2 {
+    margin: 0 0 12px;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.5rem;
+}
+
+.policy-section p,
+.policy-section li {
+    line-height: 1.75;
+}
+
+.policy-section ul {
+    margin: 8px 0 12px;
+    padding-left: 1.2em;
+}
+
+.policy-section a {
+    text-decoration: underline;
+}

@@ -21,13 +21,30 @@ function cleanString(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+const POSTAL_CODE_PATTERN = /^\d{4}-\d{3}$/;
+
+// New checkout sends street / postalCode / city; the old one a single address line.
+// Either way the order keeps one address string, so Airtable and the email don't change.
+function parseAddress(raw) {
+  const postalCode = cleanString(raw?.postalCode);
+  if (!postalCode && !raw?.street && !raw?.city) return cleanString(raw?.address);
+
+  const street = cleanString(raw?.street);
+  const city = cleanString(raw?.city);
+  if (!street || !city) throw new OrderValidationError('Faltam dados da morada.');
+  if (!POSTAL_CODE_PATTERN.test(postalCode)) {
+    throw new OrderValidationError('O código postal deve ter o formato 0000-000.');
+  }
+  return `${street}, ${postalCode} ${city}`;
+}
+
 // Keeps only the fields we use, as trimmed strings.
 function parseCustomer(raw) {
   const customer = {
     name: cleanString(raw?.name),
     email: cleanString(raw?.email),
     phone: cleanString(raw?.phone),
-    address: cleanString(raw?.address),
+    address: parseAddress(raw),
   };
   if (!customer.name || !customer.email || !customer.address) {
     throw new OrderValidationError('Faltam dados de contacto ou morada.');

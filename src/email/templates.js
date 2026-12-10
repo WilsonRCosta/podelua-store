@@ -67,4 +67,60 @@ Usa a referência como descritivo da transferência.`;
     return { subject, html, text };
 }
 
-module.exports = { buildOrderConfirmationEmail };
+// Internal notice for the shop: who ordered, what, and where to send it.
+function buildShopNotificationEmail(order) {
+    const c = order.customer;
+    const subject = `Nova encomenda ${order.reference} — ${eur(order.total)}`;
+
+    const customLines = (it) =>
+        it.customValues && it.customValues.length
+            ? `<br><span style="color:#756a5f;">${it.customValues.map((cv) => `${esc(cv.label)}: ${esc(cv.value)}`).join(' · ')}</span>`
+            : '';
+
+    const itemsRows = order.items
+        .map(
+            (it) => `
+    <tr>
+      <td style="padding:6px 10px; border-bottom:1px solid #e6dcc8;">${it.qty}× ${esc(it.name)}${
+                it.color ? ` <span style="color:#756a5f;">(cor ${esc(it.color)})</span>` : ''
+            }${customLines(it)}</td>
+      <td style="padding:6px 10px; border-bottom:1px solid #e6dcc8; text-align:right;">${eur(it.price * it.qty)}</td>
+    </tr>`
+        )
+        .join('');
+
+    const html = `
+    <div style="font-family:Arial,sans-serif; color:#2a2521; max-width:520px; margin:0 auto;">
+      <h2 style="font-family:Georgia,serif;">Nova encomenda ${order.reference}</h2>
+      <p>Estado: <strong>a aguardar pagamento</strong> (${eur(order.total)} por transferência, descritivo ${order.reference}).</p>
+      <h3>Cliente</h3>
+      <p>
+        ${esc(c.name)}<br>
+        <a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>
+        ${c.phone ? `${esc(c.phone)}<br>` : ''}
+        ${esc(c.address).replace(/\n/g, '<br>')}
+      </p>
+      <h3>Peças</h3>
+      <table style="width:100%; border-collapse:collapse;">${itemsRows}</table>
+      <p style="margin-top:16px;">Subtotal: ${eur(order.subtotal)}<br>Envio: ${eur(order.shipping)}<br><strong>Total: ${eur(order.total)}</strong></p>
+      <p style="font-size:0.85rem; color:#756a5f;">Responder a este email escreve diretamente ao cliente.</p>
+    </div>
+  `;
+
+    const text = `Nova encomenda ${order.reference} — ${eur(order.total)}
+
+Cliente: ${c.name}
+Email: ${c.email}
+Telefone: ${c.phone || '—'}
+Morada: ${c.address}
+
+${order.items.map((it) => `${it.qty}x ${it.name}${it.color ? ` (cor ${it.color})` : ''} — ${eur(it.price * it.qty)}`).join('\n')}
+
+Subtotal: ${eur(order.subtotal)}
+Envio: ${eur(order.shipping)}
+Total: ${eur(order.total)}`;
+
+    return { subject, html, text };
+}
+
+module.exports = { buildOrderConfirmationEmail, buildShopNotificationEmail };

@@ -34,24 +34,48 @@
         <form id="checkoutForm" class="checkout-form">
             <label class="custom-field">
                 <span>Nome</span>
-                <input type="text" name="name" required />
+                <input type="text" name="name" autocomplete="name" required />
             </label>
             <label class="custom-field">
                 <span>Email</span>
-                <input type="email" name="email" required />
+                <input type="email" name="email" autocomplete="email" required />
             </label>
             <label class="custom-field">
                 <span>Telefone</span>
-                <input type="tel" name="phone" />
+                <input type="tel" name="phone" autocomplete="tel" />
             </label>
-            <label class="custom-field">
-                <span>Morada de envio</span>
-                <input type="text" name="address" placeholder="Rua, número, código postal, cidade" required />
-            </label>
+            <!-- Honeypot: hidden from people, bots fill it in. -->
+            <div class="hp-field" aria-hidden="true">
+                <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+
+            <div id="addressFields">
+                <label class="custom-field">
+                    <span>Morada</span>
+                    <input type="text" name="street" autocomplete="street-address" placeholder="Rua, número, andar" required />
+                </label>
+                <label class="custom-field">
+                    <span>Código postal</span>
+                    <input type="text" name="postalCode" autocomplete="postal-code" inputmode="numeric"
+                           placeholder="0000-000" pattern="\d{4}-\d{3}" maxlength="8" required
+                           title="Formato 0000-000" />
+                </label>
+                <label class="custom-field">
+                    <span>Localidade</span>
+                    <input type="text" name="city" autocomplete="address-level2" required />
+                </label>
+                <p class="checkout-privacy-note">Por agora enviamos apenas para Portugal.</p>
+            </div>
+
+            <p class="checkout-privacy-note" id="paymentNote" hidden>
+                <strong>Pagamento por transferência bancária.</strong> Ao confirmares, mostramos o IBAN e a referência
+                e enviamos tudo também por email. A peça é preparada assim que o pagamento for confirmado.
+            </p>
 
             <p class="checkout-privacy-note">
                 Ao confirmar, aceitas que os teus dados sejam usados para processar esta encomenda, conforme a nossa
                 <a href="/privacy.html" target="_blank">Política de Privacidade</a>.
+                Consulta também as condições de <a href="/#envios" target="_blank">envios, devoluções e garantia</a>.
             </p>
             <button type="submit" class="btn btn-primary" id="submitOrderBtn" style="width:100%; justify-content:center;">
                 Confirmar encomenda

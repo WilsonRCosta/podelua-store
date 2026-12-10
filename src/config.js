@@ -25,4 +25,9 @@ module.exports = {
   },
   cacheTtlMs: 30 * 60 * 1000,
   maxQtyPerLine: 3,
+  // Semantic version from package.json + the deployed commit (set automatically by Vercel).
+  version: require('../package.json').version,
+  commit: (env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || 'local',
+  // New checkout (split address, payment details on screen). Off unless NEW_CHECKOUT=true.
+  newCheckout: env.NEW_CHECKOUT === 'true',
 };

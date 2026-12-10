@@ -180,6 +180,9 @@ button {
     width: 32px;
     height: 24px;
     position: relative;
+    padding: 0;
+    border: 0;
+    background: transparent;
 }
 
 .nav-toggle span {
@@ -709,9 +712,28 @@ section[id] {
     color: var(--ink-muted);
 }
 
-.info-section details p a {
+.info-section details p a,
+.info-section details li a {
     color: var(--clay-dark);
     text-decoration: underline;
+}
+
+.info-section details ul {
+    margin: -8px 0 0;
+    padding: 0 2px 20px 1.2em;
+    font-size: .92rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
+}
+
+.info-section details li + li {
+    margin-top: 6px;
+}
+
+.info-section details blockquote {
+    font-size: .88rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
 }
 
 /* ---------- Footer ---------- */

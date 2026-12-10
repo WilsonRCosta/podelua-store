@@ -19,6 +19,9 @@ function initCartDrawer(products) {
     document.getElementById('openCart').addEventListener('click', openCartDrawer);
     document.getElementById('closeCart').addEventListener('click', closeCartDrawer);
     overlayEl.addEventListener('click', closeCartDrawer);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCartDrawer();
+    });
 
     cartItemsEl.addEventListener('click', (e) => {
         const incr = e.target.closest('[data-incr]');

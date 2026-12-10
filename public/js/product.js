@@ -6,25 +6,21 @@
     const detailEl = document.getElementById('productDetail');
     let savedCustomValues = null; // set once the shopper saves the customization panel
 
-    console.log('[product.js] productId from URL:', productId);
 
     document.addEventListener('DOMContentLoaded', () => {
-        console.log('[product.js] DOMContentLoaded, calling loadSiteChrome()');
         loadSiteChrome().catch((err) => {
             console.error('[product.js] loadSiteChrome failed:', err);
-            loadingEl.textContent = 'Erro a carregar o cabeçalho. Vê a consola.';
+            loadingEl.textContent = 'Não foi possível carregar a página. Tenta recarregar.';
         });
     });
 
     document.addEventListener('chrome:ready', async () => {
-        console.log('[product.js] chrome:ready fired');
         let products;
         try {
             products = await getProducts();
-            console.log('[product.js] loaded', products.length, 'products');
         } catch (e) {
             console.error('[product.js] failed to fetch products:', e);
-            loadingEl.textContent = 'Não foi possível carregar a loja. Vê a consola.';
+            loadingEl.textContent = 'Não foi possível carregar a peça. Tenta recarregar.';
             return;
         }
 
@@ -39,20 +35,19 @@
             renderProduct(products);
         } catch (e) {
             console.error('[product.js] renderProduct failed:', e);
-            loadingEl.textContent = 'Erro a mostrar esta peça. Vê a consola.';
+            loadingEl.textContent = 'Não foi possível mostrar esta peça. Tenta recarregar.';
         }
     });
 
     function renderProduct(products) {
         if (!productId) {
-            loadingEl.textContent = 'Nenhuma peça especificada no URL.';
+            loadingEl.textContent = 'Peça não encontrada.';
             return;
         }
 
         const product = products.find((p) => p.id === productId);
         if (!product) {
-            console.warn('[product.js] no product matched id:', productId, 'available ids:', products.map(p => p.id));
-            loadingEl.textContent = 'Esta peça já não existe ou foi removida.';
+                loadingEl.textContent = 'Esta peça já não existe ou foi removida.';
             return;
         }
 
