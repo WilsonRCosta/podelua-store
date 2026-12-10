@@ -1,0 +1,36 @@
+# Dependabot: opens PRs to update dependencies.
+# Commit prefixes are chosen to work with release-please:
+#   fix(deps): ...  -> runtime dependency update, produces a PATCH release
+#   ci(deps): ...   -> GitHub Actions update, no release
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Lisbon
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: fix
+      include: scope
+    labels:
+      - dependencies
+    groups:
+      # Minor and patch updates together in a single PR; majors come one by one.
+      npm-minor-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+      timezone: Europe/Lisbon
+    commit-message:
+      prefix: ci
+      include: scope
+    labels:
+      - dependencies

@@ -119,3 +119,14 @@ O projeto segue Semantic Versioning e as versões são geridas pelo [release-ple
 3. Ao fazer merge desse PR, é criada a tag `vX.Y.Z` e a release no GitHub, e o `package.json` sobe de versão.
 
 A versão atual está no `.release-please-manifest.json` e no `package.json`. Para ver a versão publicada, abrir `/api/version`, que devolve a versão e o commit do deploy (`VERCEL_GIT_COMMIT_SHA`).
+
+## Atualização de dependências
+
+O Dependabot (`.github/dependabot.yml`) verifica as dependências todas as segundas-feiras:
+
+- Atualizações minor e patch das dependências npm chegam juntas num só PR; atualizações major chegam uma a uma (podem partir código, rever com cuidado).
+- Os commits usam `fix(deps):`, por isso, depois do merge, o release-please inclui-os numa versão PATCH.
+- As actions do GitHub são verificadas uma vez por mês, com `ci(deps):` (não geram versão).
+
+Cada PR tem um preview da Vercel: abrir o link, testar a loja e o checkout, e só depois fazer merge.
+
