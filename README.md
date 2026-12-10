@@ -106,6 +106,23 @@ Sempre ativos: morada separada em rua / código postal (0000-000) / localidade, 
 
 Na Vercel: Settings → Environment Variables → `NEW_CHECKOUT=true` e fazer redeploy. A morada continua a ser guardada num só campo no Airtable, por isso não é preciso mudar a tabela.
 
+## Testes
+
+```
+npm test
+```
+
+Os testes usam o `node:test` e estão em `test/`:
+
+- `pricing.test.js`: preços, preço por letra e validação de nomes.
+- `orders.test.js`: validação do cliente e da morada, preços calculados no servidor, quantidades, cores e personalização.
+- `rateLimit.test.js`: limite de tentativas por IP.
+- `api.test.js` e `api-new-checkout.test.js`: a API completa (produtos, imagens, portes, encomendas, honeypot, limite, falha de email, versão), com e sem `NEW_CHECKOUT`.
+
+O Airtable e o Gmail são simulados em `test/helpers/setup.js`: os testes nunca tocam nos dados reais, não enviam emails e não precisam de internet. Qualquer pedido de rede inesperado faz o teste falhar.
+
+Os testes correm automaticamente no GitHub Actions (`.github/workflows/test.yml`) em cada pull request, incluindo os do Dependabot, e em cada push para o `main`.
+
 ## Versões
 
 O projeto segue Semantic Versioning e as versões são geridas pelo [release-please](https://github.com/googleapis/release-please) (`.github/workflows/release-please.yml`).
