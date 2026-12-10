@@ -8,6 +8,15 @@ A versão publicada pode ser vista em `/api/version`.
 > As versões até à 1.2.0 foram reconstruídas a partir do histórico do git (o `package.json` ficou em 1.0.0 até aqui).
 > Cada versão indica os commits que inclui.
 
+## [1.3.1](https://github.com/WilsonRCosta/podelua-store/compare/v1.3.0...v1.3.1) (2026-12-10)
+
+
+### Corrigido
+
+* **deps:** bump dotenv from 16.6.1 to 18.0.10 ([#4](https://github.com/WilsonRCosta/podelua-store/issues/4)) ([2cce1c1](https://github.com/WilsonRCosta/podelua-store/commit/2cce1c117f3ec4f383e2212372657918fb5fd9be))
+* **deps:** bump express from 4.22.3 to 5.3.0 ([#3](https://github.com/WilsonRCosta/podelua-store/issues/3)) ([6d958d3](https://github.com/WilsonRCosta/podelua-store/commit/6d958d31f9e0346f2a1b613ba0e086b85c5dbd74))
+* **deps:** bump nodemailer from 10.0.15 to 10.6.4 in the npm-minor-patch group ([#2](https://github.com/WilsonRCosta/podelua-store/issues/2)) ([e49f900](https://github.com/WilsonRCosta/podelua-store/commit/e49f90038db023987899b3401758198b783b5d65))
+
 ## [1.3.0] — 2026-12-10
 
 ### Adicionado
